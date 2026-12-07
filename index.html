@@ -258,7 +258,7 @@ const GEM='<svg class="gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"
 function renderBoosters(l){
   const box=$("#boostList"),key=l.map(b=>b.name).join("|");
   if(box.dataset.key===key)return;box.dataset.key=key;
-  box.innerHTML=l.length?l.map((u,i)=>`<div class="boost rise" style="--d:${Math.min(.1+i*.06,1.2)}"><div class="ring" style="--i:${i}"><img width="80" height="80" src="${esc(av(u.avatar,u.name))}" alt="">${GEM}</div><span>${esc(u.name)}</span></div>`).join(""):'<p class="msg">O Palácio espera o próximo booster.</p>';
+  box.innerHTML=l.length?l.map((u,i)=>`<div class="boost rise" style="--d:${Math.min(.1+i*.06,1.2)}"><div class="ring" style="--i:${i}"><img width="80" height="80" src="${esc(av(u.avatar,u.name))}" alt="">${GEM}</div><span>${esc(u.name)}</span></div>`).join(""):'<p class="msg">Esperamos novos boosters para nos ajudar!.</p>';
 }
 (function(){const c=["#ff73fa","#a35bff","#5865f2","#4fd8ff"];
   ["#sparks"].forEach(id=>$(id).innerHTML=Array.from({length:16},(_,i)=>`<i style="left:${(i*6.3+Math.random()*4)%100}%;--s:${8+Math.random()*12}px;--c:${c[i%4]};--t:${7+Math.random()*7}s;--w:${-Math.random()*12}s"></i>`).join(""))})();
